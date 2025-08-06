@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TutorConnect - Find Your Perfect Tutor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        main {
+            padding: 2rem 0;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .dashboard {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        .dashboard.active {
+            display: block;
+        }
+
+        .dashboard-nav {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .tab-btn {
+            padding: 1rem 2rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .form-section {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .leads-container {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .lead-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 4px solid #667eea;
+            transition: transform 0.3s ease;
+        }
+
+        .lead-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .lead-header {
+            display: flex;
+            justify-content: between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .lead-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .lead-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .lead-description {
+            margin-bottom: 1rem;
+            color: #555;
+        }
+
+        .lead-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .budget {
+            font-weight: bold;
+            color: #27ae60;
+        }
+
+        .contact-btn {
+            background: #667eea;
+            color: white;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .contact-btn:hover {
+            background: #5a6fd8;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .close-btn {
+            float: right;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .close-btn:hover {
+            color: #333;
+        }
+
+        .ad-banner {
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            animation: pulse 3s infinite;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .ad-banner:hover {
+            transform: scale(1.02);
+        }
+
+        .ad-sidebar {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 200px;
+            background: white;
+            border-radius: 15px;
+            padding: 1rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            z-index: 100;
+        }
+
+        .ad-sidebar img {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+        }
+
+        .ad-sidebar h4 {
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .ad-sidebar p {
+            font-size: 0.8rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .ad-small-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .ad-floating {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 1rem;
+            border-radius: 50px;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+            cursor: pointer;
+            animation: bounce 2s infinite;
+            z-index: 1000;
+            max-width: 250px;
+        }
+
+        .ad-inline {
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px dashed #667eea;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .ad-inline h3 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .ad-close {
+            float: right;
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: #999;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .dashboard-nav {
+                flex-wrap: wrap;
+            }
+
+            .ad-sidebar {
+                display: none;
+            }
+
+            .ad-floating {
+                bottom: 10px;
+                right: 10px;
+                padding: 0.8rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">TutorConnect</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#subjects">Subjects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <button class="btn btn-secondary" onclick="showLogin('student')">Student Login</button>
+                <button class="btn btn-primary" onclick="showLogin('tutor')">Tutor Login</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero" id="hero">
+            <h1>Connect Students with Expert Tutors</h1>
+            <p>Post your learning needs or browse tutoring opportunities</p>
+            
+            <!-- Advertisement Banner -->
+            <div class="ad-banner" onclick="window.open('https://example.com', '_blank')">
+                <h3>🎓 StudyPro Premium - 50% OFF!</h3>
+                <p>Advanced learning tools & resources for students. Limited time offer!</p>
+                <small>Click to learn more</small>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="studentCount">150+</div>
+                    <div>Active Students</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="tutorCount">89+</div>
+                    <div>Qualified Tutors</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="requestCount">45+</div>
+                    <div>Open Requests</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Student Dashboard -->
+        <section class="dashboard" id="studentDashboard">
+            <div class="dashboard-nav">
+                <button class="tab-btn active" onclick="showTab('postRequest')">Post Request</button>
+                <button class="tab-btn" onclick="showTab('myRequests')">My Requests</button>
+                <button class="tab-btn" onclick="showTab('findTutors')">Find Tutors</button>
+            </div>
+
+            <!-- Post Request Tab -->
+            <div id="postRequest" class="tab-content">
+                <div class="form-section">
+                    <h2>Post Your Tutoring Request</h2>
+                    
+                    <!-- Inline Advertisement -->
+                    <div class="ad-inline">
+                        <button class="ad-close" onclick="this.parentElement.style.display='none'">&times;</button>
+                        <h3>📚 BookWise - Digital Textbook Library</h3>
+                        <p>Access 10,000+ textbooks online. Perfect for students!</p>
+                        <button class="btn btn-primary" onclick="window.open('https://example.com', '_blank')" style="margin-top: 0.5rem; padding: 0.5rem 1rem;">Try Free Trial</button>
+                    </div>
+                    
+                    <form id="requestForm">
+                        <div class="form-group">
+                            <label for="studentName">Your Name</label>
+                            <input type="text" id="studentName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <select id="subject" required>
+                                <option value="">Select Subject</option>
+                                <option value="Math">Mathematics</option>
+                                <option value="Physics">Physics</option>
+                                <option value="Chemistry">Chemistry</option>
+                                <option value="Biology">Biology</option>
+                                <option value="English">English</option>
+                                <option value="History">History</option>
+                                <option value="Computer Science">Computer Science</option>
+                                <option value="Economics">Economics</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="level">Level</label>
+                            <select id="level" required>
+                                <option value="">Select Level</option>
+                                <option value="Elementary">Elementary</option>
+                                <option value="Middle School">Middle School</option>
+                                <option value="High School">High School</option>
+                                <option value="College">College</option>
+                                <option value="Professional">Professional</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="description">Description of Needs</label>
+                            <textarea id="description" rows="4" placeholder="Describe what you need help with..." required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="budget">Budget (per hour)</label>
+                            <input type="number" id="budget" placeholder="e.g., 25" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact">Contact Information</label>
+                            <input type="email" id="contact" placeholder="your.email@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="location">Preferred Location</label>
+                            <select id="location">
+                                <option value="Online">Online</option>
+                                <option value="In-Person">In-Person</option>
+                                <option value="Both">Both</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Post Request</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- My Requests Tab -->
+            <div id="myRequests" class="tab-content hidden">
+                <h2>My Posted Requests</h2>
+                <div id="studentRequestsList" class="leads-container">
+                    <!-- Student's requests will appear here -->
+                </div>
+            </div>
+
+            <!-- Find Tutors Tab -->
+            <div id="findTutors" class="tab-content hidden">
+                <h2>Available Tutors</h2>
+                <div id="tutorsList" class="leads-container">
+                    <!-- Available tutors will appear here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Tutor Dashboard -->
+        <section class="dashboard" id="tutorDashboard">
+            <div class="dashboard-nav">
+                <button class="tab-btn active" onclick="showTab('browseLeads')">Browse Leads</button>
+                <button class="tab-btn" onclick="showTab('myProfile')">My Profile</button>
+                <button class="tab-btn" onclick="showTab('myConnections')">My Connections</button>
+            </div>
+
+            <!-- Browse Leads Tab -->
+            <div id="browseLeads" class="tab-content">
+                <h2>Available Student Requests</h2>
+                
+                <!-- Tutor-focused Advertisement -->
+                <div class="ad-inline">
+                    <button class="ad-close" onclick="this.parentElement.style.display='none'">&times;</button>
+                    <h3>🚀 TutorTools Pro - Grow Your Business</h3>
+                    <p>Scheduling, payments, and student management tools for professional tutors</p>
+                    <button class="btn btn-primary" onclick="window.open('https://example.com', '_blank')" style="margin-top: 0.5rem; padding: 0.5rem 1rem;">Start Free Trial</button>
+                </div>
+                
+                <div class="form-group">
+                    <label for="subjectFilter">Filter by Subject</label>
+                    <select id="subjectFilter" onchange="filterLeads()">
+                        <option value="">All Subjects</option>
+                        <option value="Math">Mathematics</option>
+                        <option value="Physics">Physics</option>
+                        <option value="Chemistry">Chemistry</option>
+                        <option value="Biology">Biology</option>
+                        <option value="English">English</option>
+                        <option value="History">History</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Economics">Economics</option>
+                    </select>
+                </div>
+                <div id="leadsList" class="leads-container">
+                    <!-- Student requests will appear here -->
+                </div>
+            </div>
+
+            <!-- My Profile Tab -->
+            <div id="myProfile" class="tab-content hidden">
+                <div class="form-section">
+                    <h2>Tutor Profile</h2>
+                    <form id="tutorProfileForm">
+                        <div class="form-group">
+                            <label for="tutorName">Your Name</label>
+                            <input type="text" id="tutorName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tutorSubjects">Subjects You Teach</label>
+                            <input type="text" id="tutorSubjects" placeholder="e.g., Math, Physics, Chemistry" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tutorExperience">Years of Experience</label>
+                            <input type="number" id="tutorExperience" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tutorRate">Hourly Rate ($)</label>
+                            <input type="number" id="tutorRate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tutorBio">Bio</label>
+                            <textarea id="tutorBio" rows="4" placeholder="Tell students about yourself..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="tutorContact">Contact Email</label>
+                            <input type="email" id="tutorContact" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Update Profile</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- My Connections Tab -->
+            <div id="myConnections" class="tab-content hidden">
+                <h2>My Student Connections</h2>
+                <div id="connectionsList" class="leads-container">
+                    <!-- Tutor connections will appear here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Sidebar Advertisement -->
+    <div class="ad-sidebar" id="sidebarAd">
+        <button class="ad-close" onclick="document.getElementById('sidebarAd').style.display='none'">&times;</button>
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='100' viewBox='0 0 180 100'%3E%3Crect width='180' height='100' fill='%23667eea'/%3E%3Ctext x='90' y='35' text-anchor='middle' fill='white' font-family='Arial' font-size='14' font-weight='bold'%3EMathGenius%3C/text%3E%3Ctext x='90' y='55' text-anchor='middle' fill='white' font-family='Arial' font-size='12'%3EAI-Powered%3C/text%3E%3Ctext x='90' y='75' text-anchor='middle' fill='white' font-family='Arial' font-size='12'%3EMath Solver%3C/text%3E%3C/svg%3E" alt="MathGenius Ad">
+        <h4>Solve Math Problems Instantly!</h4>
+        <p>AI-powered calculator that shows step-by-step solutions</p>
+        <button class="ad-small-btn" onclick="window.open('https://example.com', '_blank')">Try Now</button>
+    </div>
+
+    <!-- Floating Advertisement -->
+    <div class="ad-floating" id="floatingAd" onclick="window.open('https://example.com', '_blank')">
+        <button class="ad-close" onclick="event.stopPropagation(); this.parentElement.style.display='none'" style="position: absolute; top: 5px; right: 10px; background: none; border: none; color: white; font-size: 16px;">&times;</button>
+        <div style="margin-top: 15px;">
+            <strong>📱 StudyApp</strong><br>
+            <small>Learn on the go!</small>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="loginTitle">Login</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+            <p style="margin-top: 1rem; text-align: center;">
+                Don't have an account? <a href="#" onclick="showSignup()" style="color: #667eea;">Sign up</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentUser = null;
+        let currentUserType = null;
+        let studentRequests = [];
+        let tutorProfiles = [];
+        let connections = [];
+
+        // Sample data
+        const sampleRequests = [
+            {
+                id: 1,
+                name: "Sarah Johnson",
+                subject: "Math",
+                level: "High School",
+                description: "Need help with calculus and trigonometry for AP exam preparation",
+                budget: 30,
+                contact: "sarah.j@email.com",
+                location: "Online",
+                postedDate: "2025-01-15"
+            },
+            {
+                id: 2,
+                name: "Mike Chen",
+                subject: "Physics",
+                level: "College",
+                description: "Struggling with quantum mechanics and need exam prep help",
+                budget: 45,
+                contact: "mike.chen@email.com",
+                location: "Both",
+                postedDate: "2025-01-14"
+            },
+            {
+                id: 3,
+                name: "Emily Davis",
+                subject: "Chemistry",
+                level: "High School",
+                description: "Need help understanding organic chemistry concepts",
+                budget: 25,
+                contact: "emily.d@email.com",
+                location: "In-Person",
+                postedDate: "2025-01-13"
+            }
+        ];
+
+        const sampleTutors = [
+            {
+                id: 1,
+                name: "Dr. Alex Thompson",
+                subjects: "Math, Physics, Computer Science",
+                experience: 8,
+                rate: 40,
+                bio: "PhD in Mathematics with 8 years of tutoring experience. Specializing in advanced calculus and programming.",
+                contact: "alex.thompson@email.com",
+                rating: 4.9
+            },
+            {
+                id: 2,
+                name: "Jessica Martinez",
+                subjects: "Chemistry, Biology",
+                experience: 5,
+                rate: 35,
+                bio: "Master's in Chemistry. Passionate about making science fun and accessible.",
+                contact: "jessica.m@email.com",
+                rating: 4.8
+            }
+        ];
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            studentRequests = [...sampleRequests];
+            tutorProfiles = [...sampleTutors];
+            displayLeads();
+            displayTutors();
+        });
+
+        // Authentication functions
+        function showLogin(userType) {
+            currentUserType = userType;
+            document.getElementById('loginTitle').textContent = `${userType.charAt(0).toUpperCase() + userType.slice(1)} Login`;
+            document.getElementById('loginModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('loginModal').classList.remove('active');
+        }
+
+        function showSignup() {
+            alert('Signup functionality would be implemented here');
+        }
+
+        // Handle login form
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Simulate login (in real app, this would validate credentials)
+            currentUser = email;
+            closeModal();
+            
+            // Show appropriate dashboard
+            document.getElementById('hero').style.display = 'none';
+            if (currentUserType === 'student') {
+                document.getElementById('studentDashboard').classList.add('active');
+                loadStudentRequests();
+            } else {
+                document.getElementById('tutorDashboard').classList.add('active');
+                displayLeads();
+            }
+            
+            // Update auth buttons
+            document.querySelector('.auth-buttons').innerHTML = `
+                <span>Welcome, ${email.split('@')[0]}</span>
+                <button class="btn btn-secondary" onclick="logout()">Logout</button>
+            `;
+        });
+
+        function logout() {
+            currentUser = null;
+            currentUserType = null;
+            document.getElementById('hero').style.display = 'block';
+            document.getElementById('studentDashboard').classList.remove('active');
+            document.getElementById('tutorDashboard').classList.remove('active');
+            document.querySelector('.auth-buttons').innerHTML = `
+                <button class="btn btn-secondary" onclick="showLogin('student')">Student Login</button>
+                <button class="btn btn-primary" onclick="showLogin('tutor')">Tutor Login</button>
+            `;
+        }
+
+        // Tab functionality
+        function showTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+            
+            // Remove active class from all tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName).classList.remove('hidden');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+
+        // Handle student request form
+        document.getElementById('requestForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const newRequest = {
+                id: Date.now(),
+                name: document.getElementById('studentName').value,
+                subject: document.getElementById('subject').value,
+                level: document.getElementById('level').value,
+                description: document.getElementById('description').value,
+                budget: parseInt(document.getElementById('budget').value),
+                contact: document.getElementById('contact').value,
+                location: document.getElementById('location').value,
+                postedDate: new Date().toISOString().split('T')[0]
+            };
+            
+            studentRequests.push(newRequest);
+            displayLeads();
+            loadStudentRequests();
+            
+            // Reset form
+            this.reset();
+            alert('Request posted successfully!');
+        });
+
+        // Handle tutor profile form
+        document.getElementById('tutorProfileForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const tutorProfile = {
+                id: Date.now(),
+                name: document.getElementById('tutorName').value,
+                subjects: document.getElementById('tutorSubjects').value,
+                experience: parseInt(document.getElementById('tutorExperience').value),
+                rate: parseInt(document.getElementById('tutorRate').value),
+                bio: document.getElementById('tutorBio').value,
+                contact: document.getElementById('tutorContact').value,
+                rating: 5.0
+            };
+            
+            // Update or add tutor profile
+            const existingIndex = tutorProfiles.findIndex(t => t.contact === tutorProfile.contact);
+            if (existingIndex >= 0) {
+                tutorProfiles[existingIndex] = tutorProfile;
+            } else {
+                tutorProfiles.push(tutorProfile);
+            }
+            
+            displayTutors();
+            alert('Profile updated successfully!');
+        });
+
+        // Display functions
+        function displayLeads() {
+            const leadsList = document.getElementById('leadsList');
+            leadsList.innerHTML = '';
+            
+            const filteredRequests = filterRequestsBySubject();
+            
+            // Add advertisement every 3 requests
+            filteredRequests.forEach((request, index) => {
+                const leadCard = createLeadCard(request);
+                leadsList.appendChild(leadCard);
+                
+                // Insert ad after every 3rd request
+                if ((index + 1) % 3 === 0) {
+                    const adCard = createAdCard();
+                    leadsList.appendChild(adCard);
+                }
+            });
+        }
+
+        function createAdCard() {
+            const card = document.createElement('div');
+            card.className = 'lead-card';
+            card.style.cssText = 'background: linear-gradient(45deg, #48cae4, #023e8a); color: white; cursor: pointer;';
+            card.innerHTML = `
+                <button class="ad-close" onclick="this.parentElement.style.display='none'" style="float: right; background: none; border: none; color: white; font-size: 1.2rem;">&times;</button>
+                <div class="lead-header">
+                    <div class="lead-title" style="color: white;">📖 EduResources Premium</div>
+                </div>
+                <div class="lead-description" style="color: rgba(255,255,255,0.9);">
+                    Access premium study materials, practice tests, and video tutorials. 
+                    Perfect for both tutors and students!
+                </div>
+                <div class="lead-footer">
+                    <span style="color: #ffd60a; font-weight: bold;">30-Day Free Trial</span>
+                    <button class="contact-btn" onclick="window.open('https://example.com', '_blank')" style="background: #ffd60a; color: #023e8a;">
+                        Learn More
+                    </button>
+                </div>
+            `;
+            card.onclick = () => window.open('https://example.com', '_blank');
+            return card;
+        }
+
+        function filterRequestsBySubject() {
+            const subjectFilter = document.getElementById('subjectFilter')?.value;
+            if (!subjectFilter) return studentRequests;
+            return studentRequests.filter(request => request.subject === subjectFilter);
+        }
+
+        function createLeadCard(request) {
+            const card = document.createElement('div');
+            card.className = 'lead-card';
+            card.innerHTML = `
+                <div class="lead-header">
+                    <div class="lead-title">${request.subject} Tutoring - ${request.level}</div>
+                </div>
+                <div class="lead-meta">
+                    <span>📍 ${request.location}</span>
+                    <span>📅 Posted: ${request.postedDate}</span>
+                    <span>👤 ${request.name}</span>
+                </div>
+                <div class="lead-description">
+                    ${request.description}
+                </div>
+                <div class="lead-footer">
+                    <span class="budget">$${request.budget}/hour</span>
+                    <button class="contact-btn" onclick="contactStudent('${request.contact}', '${request.name}')">
+                        Contact Student
+                    </button>
+                </div>
+            `;
+            return card;
+        }
+
+        function loadStudentRequests() {
+            const studentRequestsList = document.getElementById('studentRequestsList');
+            studentRequestsList.innerHTML = '';
+            
+            // Filter requests by current user (in real app, filter by user ID)
+            const userRequests = studentRequests.filter(request => 
+                request.contact === currentUser || studentRequests.length <= 3
+            );
+            
+            userRequests.forEach(request => {
+                const card = createStudentRequestCard(request);
+                studentRequestsList.appendChild(card);
+            });
+        }
+
+        function createStudentRequestCard(request) {
+            const card = document.createElement('div');
+            card.className = 'lead-card';
+            card.innerHTML = `
+                <div class="lead-header">
+                    <div class="lead-title">${request.subject} - ${request.level}</div>
+                </div>
+                <div class="lead-meta">
+                    <span>📍 ${request.location}</span>
+                    <span>📅 Posted: ${request.postedDate}</span>
+                    <span>💰 $${request.budget}/hour</span>
+                </div>
+                <div class="lead-description">
+                    ${request.description}
+                </div>
+                <div class="lead-footer">
+                    <span style="color: #27ae60;">Active</span>
+                    <button class="contact-btn" onclick="editRequest(${request.id})" style="background: #f39c12;">
+                        Edit Request
+                    </button>
+                </div>
+            `;
+            return card;
+        }
+
+        function displayTutors() {
+            const tutorsList = document.getElementById('tutorsList');
+            tutorsList.innerHTML = '';
+            
+            tutorProfiles.forEach(tutor => {
+                const card = createTutorCard(tutor);
+                tutorsList.appendChild(card);
+            });
+        }
+
+        function createTutorCard(tutor) {
+            const card = document.createElement('div');
+            card.className = 'lead-card';
+            card.innerHTML = `
+                <div class="lead-header">
+                    <div class="lead-title">${tutor.name}</div>
+                </div>
+                <div class="lead-meta">
+                    <span>📚 ${tutor.subjects}</span>
+                    <span>⭐ ${tutor.rating}/5.0</span>
+                    <span>🎓 ${tutor.experience} years exp</span>
+                </div>
+                <div class="lead-description">
+                    ${tutor.bio}
+                </div>
+                <div class="lead-footer">
+                    <span class="budget">$${tutor.rate}/hour</span>
+                    <button class="contact-btn" onclick="contactTutor('${tutor.contact}', '${tutor.name}')">
+                        Contact Tutor
+                    </button>
+                </div>
+            `;
+            return card;
+        }
+
+        // Interaction functions
+        function contactStudent(email, name) {
+            alert(`Contact ${name} at: ${email}\n\nThis would open your email client or messaging system.`);
+            // In real app, this would integrate with email or messaging system
+        }
+
+        function contactTutor(email, name) {
+            alert(`Contact ${name} at: ${email}\n\nThis would open your email client or messaging system.`);
+        }
+
+        function editRequest(requestId) {
+            alert(`Edit functionality for request ${requestId} would be implemented here.`);
+        }
+
+        function filterLeads() {
+            displayLeads();
+        }
+
+        // Update stats periodically
+        setInterval(function() {
+            document.getElementById('studentCount').textContent = `${Math.floor(Math.random() * 50) + 150}+`;
+            document.getElementById('tutorCount').textContent = `${Math.floor(Math.random() * 30) + 89}+`;
+            document.getElementById('requestCount').textContent = `${studentRequests.length}+`;
+        }, 30000);
+
+        // Close modal when clicking outside
+        document.getElementById('loginModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Search functionality
+        function searchRequests(query) {
+            const filteredRequests = studentRequests.filter(request => 
+                request.subject.toLowerCase().includes(query.toLowerCase()) ||
+                request.description.toLowerCase().includes(query.toLowerCase()) ||
+                request.level.toLowerCase().includes(query.toLowerCase())
+            );
+            return filteredRequests;
+        }
+
+        // Notification system
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 1rem 2rem;
+                border-radius: 8px;
+                color: white;
+                z-index: 9999;
+                background: ${type === 'success' ? '#27ae60' : '#e74c3c'};
+                animation: slideIn 0.3s ease;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Add CSS animation for notifications
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+    </script>
+</body>
+</html>
